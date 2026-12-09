@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS sonicshelf CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE sonicshelf;
+CREATE TABLE artists(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,country VARCHAR(80) NOT NULL,formed_year INT NOT NULL);
+CREATE TABLE genres(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(80) NOT NULL,description TEXT);
+CREATE TABLE albums(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(120) NOT NULL,artist_id INT NOT NULL,release_year INT NOT NULL,label VARCHAR(100),CONSTRAINT fk_album_artist FOREIGN KEY(artist_id) REFERENCES artists(id) ON UPDATE CASCADE ON DELETE RESTRICT);
+CREATE TABLE songs(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(120) NOT NULL,album_id INT NOT NULL,genre_id INT NOT NULL,duration_seconds INT NOT NULL,CONSTRAINT fk_song_album FOREIGN KEY(album_id) REFERENCES albums(id) ON UPDATE CASCADE ON DELETE RESTRICT,CONSTRAINT fk_song_genre FOREIGN KEY(genre_id) REFERENCES genres(id) ON UPDATE CASCADE ON DELETE RESTRICT);
+INSERT INTO artists(name,country,formed_year) VALUES('The Paper Kites','Australia',2010),('Reality Club','Indonesia',2016);
+INSERT INTO genres(name,description) VALUES('Indie Folk','Musik folk independen bernuansa akustik.'),('Indie Pop','Pop alternatif independen.');
+INSERT INTO albums(title,artist_id,release_year,label) VALUES('twelvefour',1,2015,'Wonderlick'),('Never Get Better',2,2017,'Reality Club');
+INSERT INTO songs(title,album_id,genre_id,duration_seconds) VALUES('Electric Indigo',1,1,234),('Is It the Answer?',2,2,246);
